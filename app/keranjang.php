@@ -10,15 +10,20 @@ if (!isset($_SESSION['keranjang'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id_produk'])) {
     $id_produk = (int) $_POST['id_produk'];
     $jumlah = max(1, (int) $_POST['jumlah']);
-    $harga = $_POST['harga'];
 
-    $nama = $db->query('SELECT nama FROM produk WHERE id = ' . $id_produk)->fetchColumn();
-    $_SESSION['keranjang'][] = [
-        'id_produk' => $id_produk,
-        'nama' => $nama,
-        'harga' => (int) $harga,
-        'jumlah' => $jumlah,
-    ];
+    // Harga selalu diambil dari database, bukan dari form.
+    $ambil = $db->prepare('SELECT nama, harga FROM produk WHERE id = ?');
+    $ambil->execute([$id_produk]);
+    $produk = $ambil->fetch();
+
+    if ($produk) {
+        $_SESSION['keranjang'][] = [
+            'id_produk' => $id_produk,
+            'nama' => $produk['nama'],
+            'harga' => (int) $produk['harga'],
+            'jumlah' => $jumlah,
+        ];
+    }
     header('Location: keranjang.php');
     exit;
 }
