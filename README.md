@@ -63,8 +63,9 @@ Sebelum diperbaiki, sebagian uji memang belum lulus. Setelah perbaikanmu benar, 
 
 ## Kode per episode
 
-Cabang `main` selalu berisi versi rapuh. Versi sesudah diperbaiki tersimpan sebagai tag,
-sehingga kamu bisa membandingkan kodemu dengan kode di video.
+Branch `main` selalu berisi versi rapuh. Kode sebelum dan sesudah diperbaiki untuk setiap episode
+tersimpan di branch tersendiri, sehingga kamu bisa membandingkan kodemu dengan kode di video.
+Untuk mengunduhnya, pilih branch di tombol `main` di kiri atas halaman GitHub, lalu klik "Code" dan "Download ZIP".
 
 | Episode | Topik | Sebelum | Sesudah |
 |---------|-------|---------|---------|
