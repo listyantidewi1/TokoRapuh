@@ -3,6 +3,11 @@
 
 SET NAMES utf8mb4;
 
+-- Akun database khusus untuk aplikasi (least privilege).
+-- Akun ini hanya boleh membaca dan menulis data, tidak boleh menghapus tabel atau mengubah struktur.
+CREATE USER 'toko_app'@'%' IDENTIFIED BY 'toko-app-2026';
+GRANT SELECT, INSERT, UPDATE, DELETE ON tokorapuh.* TO 'toko_app'@'%';
+
 CREATE TABLE produk (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nama VARCHAR(100) NOT NULL,

@@ -11,8 +11,8 @@ services:
     environment:
       DB_HOST: db
       DB_NAME: tokorapuh
-      DB_USER: root
-      DB_PASS: rapuh123
+      DB_USER: toko_app
+      DB_PASS: toko-app-2026
     depends_on:
       db:
         condition: service_healthy

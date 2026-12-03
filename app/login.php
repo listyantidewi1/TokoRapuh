@@ -9,8 +9,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         // Mencari pengguna dengan email dan password yang cocok.
         // Akun lama menyimpan password dalam bentuk MD5.
-        $sql = "SELECT * FROM pengguna WHERE email = '" . $email . "' AND (password = '" . $password . "' OR password = MD5('" . $password . "'))";
-        $pengguna = $db->query($sql)->fetch();
+        $cari = $db->prepare('SELECT * FROM pengguna WHERE email = ? AND (password = ? OR password = MD5(?))');
+        $cari->execute([$email, $password, $password]);
+        $pengguna = $cari->fetch();
 
         if ($pengguna) {
             $_SESSION['pengguna'] = [
@@ -23,7 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $salah = 'Email atau password salah.';
     } catch (PDOException $e) {
-        $galat = $e->getMessage() . "\n\nPerintah: " . $sql;
+        error_log($e->getMessage());
+        $galat = 'Terjadi kesalahan, silakan coba lagi.';
     }
 }
 
@@ -31,7 +33,7 @@ require 'kepala.php';
 ?>
 <h1>Masuk</h1>
 <?php if (isset($salah)): ?><div class="pesan salah"><?= $salah ?></div><?php endif; ?>
-<?php if (isset($galat)): ?><div class="galat"><?= $galat ?></div><?php endif; ?>
+<?php if (isset($galat)): ?><div class="pesan salah"><?= $galat ?></div><?php endif; ?>
 <form class="isian" method="post">
   <label>Email</label>
   <input type="text" name="email" required>
