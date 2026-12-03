@@ -21,7 +21,9 @@ CREATE TABLE pengguna (
   email VARCHAR(100) NOT NULL UNIQUE,
   password VARCHAR(255) NOT NULL,
   peran VARCHAR(20) NOT NULL DEFAULT 'pembeli',
-  foto VARCHAR(255) DEFAULT NULL
+  foto VARCHAR(255) DEFAULT NULL,
+  gagal_masuk INT NOT NULL DEFAULT 0,
+  terkunci_sampai DATETIME DEFAULT NULL
 );
 
 CREATE TABLE ulasan (

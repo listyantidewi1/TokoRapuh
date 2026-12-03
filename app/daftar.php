@@ -8,9 +8,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'];
 
     try {
-        // Menyimpan akun baru.
+        // Password diolah dulu menjadi hash yang aman sebelum disimpan.
+        $hash = password_hash($password, PASSWORD_DEFAULT);
         $simpan = $db->prepare('INSERT INTO pengguna (nama, email, password) VALUES (?, ?, ?)');
-        $simpan->execute([$nama, $email, $password]);
+        $simpan->execute([$nama, $email, $hash]);
         $berhasil = 'Akun berhasil dibuat. Silakan masuk.';
     } catch (PDOException $e) {
         $salah = 'Email itu sudah terdaftar.';
